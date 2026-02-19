@@ -1,0 +1,89 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="danger">
+    <ion-title>
+      🔒 OjekSiber - Security Lab
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- CARD 1: SQL Injection Test -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title color="warning">
+        🛡️ Test 1: SQL Injection
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating"></ion-label>
+        <ion-input [(ngModel)]="username" placeholder="Masukkan username"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating"></ion-label>
+        <ion-input [(ngModel)]="password" type="password" placeholder="Masukkan password"></ion-input>
+      </ion-item>
+
+      <div class="button-group">
+        <ion-button expand="block" color="warning" (click)="loginVulnerable()">
+          <ion-icon slot="start" name="warning"></ion-icon>
+          Login (Tidak Aman)
+        </ion-button>
+
+        <ion-button expand="block" color="success" (click)="loginSecure()">
+          <ion-icon slot="start" name="shield-checkmark"></ion-icon>
+          Login (Aman)
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- CARD 2: Fake GPS Detection -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title color="primary">
+        📍 Test 2: Fake GPS Detection
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Aktifkan Fake GPS (Simulasi)</ion-label>
+        <ion-toggle [(ngModel)]="isFakeGPS" (ionChange)="onToggleFakeGPS()" color="danger"></ion-toggle>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="ion-text-wrap">
+          <p><strong>Lokasi:</strong> {{ locationName }}</p>
+          <p><strong>Lat:</strong> {{ currentLat | number:'1.6-6' }}</p>
+          <p><strong>Lng:</strong> {{ currentLng | number:'1.6-6' }}</p>
+          <p><strong>Status:</strong>
+            <ion-badge [color]="isFakeGPS ? 'danger' : 'success'">
+              {{ isFakeGPS ? 'FAKE GPS' : 'Real GPS' }}
+            </ion-badge>
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" (click)="kirimLokasi()">
+        <ion-icon slot="start" name="location"></ion-icon>
+        Kirim Lokasi ke Server
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Info Card -->
+  <ion-card color="light">
+    <ion-card-content>
+      <p class="ion-text-center">
+        <ion-icon name="information-circle"></ion-icon>
+        <strong>Digital Forensics Lab</strong><br>
+        Aplikasi ini untuk pembelajaran keamanan siber
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
